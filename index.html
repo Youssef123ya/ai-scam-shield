@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>AI Scam Shield: Detect, Explain &amp; Prevent Digital Scams</title>
+  <meta name="description" content="Paste a suspicious SMS, e-mail, job offer or link. AI Scam Shield scores the risk, highlights the red flags, explains why, and tells you exactly what to do next.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 8 13v17c0 15 10 26 24 30 14-4 24-15 24-30V13z' fill='%233dd6f5'/%3E%3Cpath d='m22 32 7 7 13-14' stroke='%230b1020' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 8 13v17c0 15 10 26 24 30 14-4 24-15 24-30V13z"/><path class="tick" d="m22 32 7 7 13-14"/></svg>
+      <div>
+        <h1>AI Scam Shield</h1>
+        <p class="tag">Detect. Explain. Prevent. Think before you click.</p>
+      </div>
+    </div>
+    <p id="ai-status" class="pill" role="status" aria-live="polite">Checking AI…</p>
+  </header>
+
+  <main id="main">
+    <section class="card" aria-labelledby="check-h">
+      <h2 id="check-h">Check a message, e-mail or link</h2>
+      <p class="hint">Paste an SMS, WhatsApp message, e-mail (headers help), job or investment offer, or a website link. The on-device engine never sends your text anywhere.</p>
+      <label for="input" class="sr-only">Content to check</label>
+      <textarea id="input" rows="7" maxlength="8000" spellcheck="false" placeholder="e.g. Dear customer, your account will be blocked today. Update KYC at http://bank-kyc-update.xyz" aria-describedby="count input-error"></textarea>
+      <div class="row">
+        <button id="analyze" class="btn primary" type="button">Analyze risk</button>
+        <button id="clear" class="btn" type="button">Clear</button>
+        <span class="count" id="count">0 / 8000</span>
+      </div>
+      <p id="input-error" class="error" role="alert"></p>
+      <div class="samples" role="group" aria-labelledby="samples-label">
+        <span id="samples-label">Try an example:</span>
+        <button type="button" class="chip" data-sample="bank">Bank KYC + OTP</button>
+        <button type="button" class="chip" data-sample="email">Phishing e-mail</button>
+        <button type="button" class="chip" data-sample="job">Task job</button>
+        <button type="button" class="chip" data-sample="prize">Lottery prize</button>
+        <button type="button" class="chip" data-sample="delivery">Parcel fee</button>
+        <button type="button" class="chip" data-sample="crypto">Crypto returns</button>
+        <button type="button" class="chip" data-sample="tech">Tech support</button>
+        <button type="button" class="chip" data-sample="link">Fake link</button>
+        <button type="button" class="chip" data-sample="otpLegit">Real bank OTP</button>
+        <button type="button" class="chip" data-sample="safe">Normal chat</button>
+      </div>
+    </section>
+
+    <section id="result" class="card result" aria-labelledby="result-h" hidden>
+      <h2 id="result-h" class="sr-only">Result</h2>
+      <div class="verdict">
+        <div id="gauge" class="gauge" role="img" aria-label="Risk score">
+          <span id="score">0</span><small>/100</small>
+        </div>
+        <div class="verdict-text">
+          <p id="verdict" class="verdict-label" aria-live="polite"></p>
+          <p id="scam-type" class="scam-type"></p>
+          <p id="engine-line" class="engine-line"></p>
+        </div>
+      </div>
+      <h3>Why</h3>
+      <p id="explanation" class="explanation"></p>
+      <ul id="flags" class="flags"></ul>
+      <h3>Evidence in your text</h3>
+      <div id="highlight" class="highlight" tabindex="0" aria-label="Your text with risky phrases highlighted"></div>
+      <h3>What to do now</h3>
+      <ol id="advice" class="advice"></ol>
+      <div class="row">
+        <button id="copy" class="btn" type="button">Copy report</button>
+        <span id="copy-msg" class="hint" role="status"></span>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="ai-h">
+      <h2 id="ai-h">How the AI works</h2>
+      <p>Every check runs an <strong>explainable rules engine</strong> on your device (40+ scam signals, link forensics, e-mail header checks). When available, <strong>Google Gemini</strong> then gives a second, independent judgement:</p>
+      <ul class="bullets">
+        <li><strong>Gemini Nano on-device</strong> in Chrome with built-in AI: no key and nothing leaves your device.</li>
+        <li><strong>Gemini API</strong> with your own key (optional, below). The key stays in this tab and is sent only to Google.</li>
+      </ul>
+      <details>
+        <summary>Use the Gemini API with your own key</summary>
+        <div class="key-form">
+          <label for="api-key">Gemini API key</label>
+          <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key from Google AI Studio">
+          <label for="model">Model</label>
+          <input id="model" type="text" autocomplete="off" spellcheck="false" value="gemini-flash-latest">
+          <div class="row">
+            <button id="save-key" class="btn primary" type="button">Use Gemini API</button>
+            <button id="forget-key" class="btn" type="button">Forget key</button>
+          </div>
+          <p class="hint">Stored only for this browser tab (sessionStorage) and sent only to generativelanguage.googleapis.com, enforced by this page's Content-Security-Policy.</p>
+          <p id="key-msg" class="hint" role="status"></p>
+        </div>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="rules-h">
+      <h2 id="rules-h">Six rules that stop most scams</h2>
+      <ol class="tips">
+        <li><strong>Never share OTP, PIN or CVV.</strong> No bank, courier or company will ever ask.</li>
+        <li><strong>Slow down.</strong> Urgency and threats are the scammer's main tool.</li>
+        <li><strong>Check the real domain.</strong> sbi-kyc-update.xyz is not sbi.co.in.</li>
+        <li><strong>Never pay to receive.</strong> Prizes, jobs and refunds never need a fee, QR scan or PIN.</li>
+        <li><strong>No remote-access apps</strong> (AnyDesk, TeamViewer) or APKs from strangers.</li>
+        <li><strong>Verify on a channel you trust:</strong> the official app, website or the number on your card.</li>
+      </ol>
+    </section>
+
+    <section class="card" aria-labelledby="report-h">
+      <h2 id="report-h">Report a scam</h2>
+      <ul class="bullets">
+        <li><strong>India:</strong> call <a href="tel:1930">1930</a> or report at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a>; flag fraud calls and SMS on <a href="https://sancharsaathi.gov.in" target="_blank" rel="noopener noreferrer">Sanchar Saathi (Chakshu)</a>.</li>
+        <li><strong>USA:</strong> <a href="https://reportfraud.ftc.gov" target="_blank" rel="noopener noreferrer">reportfraud.ftc.gov</a>. <strong>UK:</strong> forward scam texts to 7726 and e-mails to report@phishing.gov.uk.</li>
+        <li>Already paid or shared a code? Call your bank immediately; fast reports give the best chance of stopping the money.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Built for PromptWars × Sphoorthy Engineering College · Runs in your browser · <a href="https://github.com/Youssef123ya/ai-scam-shield" target="_blank" rel="noopener noreferrer">Source on GitHub</a></p>
+    <p class="hint">Guidance only: a low score is not a guarantee. When in doubt, verify through an official channel.</p>
+  </footer>
+
+  <script src="engine.js"></script>
+  <script src="ai.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
